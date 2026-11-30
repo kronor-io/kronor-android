@@ -57,7 +57,6 @@ class BankTransferViewModel(
     internal val subscribe : Boolean by _subscribe
     private var intentReceived: Boolean = false
     private var deviceFingerprint: String? = null
-    private val paymentIdempotencyKey: String = UUID.randomUUID().toString()
     private val constructedRedirectUrl: Uri =
         BankTransferConfiguration.redirectUrl.buildUpon().appendQueryParameter("paymentMethod", "BankTransfer")
             .appendQueryParameter("sessionToken", BankTransferConfiguration.sessionToken).build()
@@ -133,7 +132,7 @@ class BankTransferViewModel(
                         appName = BankTransferConfiguration.appName,
                         appVersion = BankTransferConfiguration.appVersion,
                         paymentMethod = PaymentMethod.BankTransfer,
-                        idempotencyKey = paymentIdempotencyKey
+                        idempotencyKey = UUID.randomUUID().toString()
                     ),
                     onRetry = { isDelayed = true }
                 )
