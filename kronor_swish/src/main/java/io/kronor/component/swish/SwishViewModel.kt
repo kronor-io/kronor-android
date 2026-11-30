@@ -54,7 +54,6 @@ class SwishViewModel(
     internal val subscribe : Boolean by _subscribe
     private var intentReceived: Boolean = false
     private var deviceFingerprint: String? = null
-    private val paymentIdempotencyKey: String = UUID.randomUUID().toString()
     private val constructedRedirectUrl: Uri =
         swishConfiguration.redirectUrl.buildUpon().appendQueryParameter("paymentMethod", "swish")
             .appendQueryParameter("sessionToken", swishConfiguration.sessionToken).build()
@@ -138,7 +137,7 @@ class SwishViewModel(
                         appName = swishConfiguration.appName,
                         appVersion = swishConfiguration.appVersion,
                         paymentMethod = PaymentMethod.Swish(),
-                        idempotencyKey = paymentIdempotencyKey
+                        idempotencyKey = UUID.randomUUID().toString()
                     ),
                     onRetry = { isDelayed = true }
                 )
@@ -173,7 +172,7 @@ class SwishViewModel(
                         deviceFingerprint = deviceFingerprint ?: "fingerprint not found",
                         appName = swishConfiguration.appName,
                         appVersion = swishConfiguration.appVersion,
-                        idempotencyKey = paymentIdempotencyKey
+                        idempotencyKey = UUID.randomUUID().toString()
                     ),
                     onRetry = { isDelayed = true }
                 )

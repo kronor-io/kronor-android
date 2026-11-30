@@ -54,7 +54,6 @@ class WebviewGatewayViewModel(
     internal val subscribe : Boolean by _subscribe
     private var intentReceived: Boolean = false
     private var deviceFingerprint: String? = null
-    private val paymentIdempotencyKey: String = UUID.randomUUID().toString()
     private val constructedRedirectUrl  : Uri =
         webviewGatewayConfiguration.redirectUrl
             .buildUpon()
@@ -154,7 +153,7 @@ class WebviewGatewayViewModel(
                         appName = webviewGatewayConfiguration.appName,
                         appVersion = webviewGatewayConfiguration.appVersion,
                         paymentMethod = paymentMethod,
-                        idempotencyKey = paymentIdempotencyKey
+                        idempotencyKey = UUID.randomUUID().toString()
                     ),
                     onRetry = { isDelayed = true }
                 )
